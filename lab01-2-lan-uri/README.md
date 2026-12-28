@@ -12,4 +12,4 @@ It starts at 128 and the router between them lowers it by 1.
 
 ## Topology
 
-! [Topology](LAB1.png)
+![Topology](LAB1.png)
