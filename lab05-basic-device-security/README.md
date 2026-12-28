@@ -1,19 +1,10 @@
 # LAB 5: Basic device security
 
-Hostnames and enable passwords on a router (R1) and a switch (SW1).
+Hostnames and enable passwords on a router and a switch. The passwords CCNA and Cisco come from the lab and are only for practice.
 
-- `enable password CCNA`: shown in clear text in the running config
-- `service password-encryption`: the same password is shown as type 7
-- `enable secret Cisco`: stored as an MD5 hash, type 5
+With enable password, the password can be read directly in the running config. After service password-encryption it shows up as type 7. Then enable secret was added, which is stored as an MD5 hash (type 5).
 
-The passwords are the ones given in the lab, only for practice.
-
-## Test
-
-With both passwords configured, `enable` rejects CCNA and accepts Cisco. The enable secret is used instead of the enable password.
-The configuration is saved with `write memory` on both devices.
-
-## Topology
+When both are set, the router and the switch accept only the secret. CCNA is rejected and Cisco works. The configuration is saved on both devices.
 
 ![Topology](LAB5.png)
 

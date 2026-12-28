@@ -1,25 +1,10 @@
 # LAB 4: OSI model
 
-Looking at real traffic in Packet Tracer's Simulation Mode, to see which OSI layers each device uses.
+Looking at DHCP, ARP and ping traffic in Simulation Mode to see which OSI layers each device uses. The LAN is 192.168.1.0/24 and SRV1 (192.168.1.100) is the DHCP server.
 
-- LAN: 192.168.1.0/24, gateway 192.168.1.1, DHCP server SRV1 (192.168.1.100)
-- R1-R2: 10.0.0.0/24
+After ipconfig /release and ipconfig /renew, PC1 went from 192.168.1.10 to 192.168.1.11. The server opens the DHCP message up to layer 7. The switch only looks at layers 1 and 2, because it doesn't care about the IP packet inside. ARP stays at layer 2, and ping uses layer 3 without any port numbers.
 
-`ipconfig /release` and `ipconfig /renew` on PC1 generate DHCP traffic.
-
-| Traffic | Layers seen |
-|---------|-------------|
-| DHCP on SRV1 | 7 (DHCP), 4 (UDP 68 to 67), 3 (0.0.0.0 to 255.255.255.255), 2 (Ethernet broadcast), 1 |
-| DHCP on SW2 | only 2 and 1, the switch does not look at the IP packet |
-| ARP on SW1 | 2 and 1 |
-| ICMP on SRV1 | 3 (no layer 4 port), then 2 and 1 |
-
-## Test
-
-PC1 had 192.168.1.10. After release it had 0.0.0.0, and after renew it received 192.168.1.11 with gateway 192.168.1.1.
-Before giving the address, SRV1 sent an ARP request and a ping for 192.168.1.11.
-
-## Topology
+Before giving the new address, SRV1 sent an ARP request and a ping to check if anyone was already using it.
 
 ![Topology](LAB4.png)
 

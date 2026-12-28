@@ -1,24 +1,10 @@
 # LAB 3: Connecting devices
 
-Choosing the right cable for each connection, with Auto MDI-X considered disabled.
+This lab is only about choosing cables, as if Auto MDI-X didn't exist. Devices of the same type, like two switches or two routers, are connected with copper crossover. Different types, like a router and a switch or a switch and a PC, use copper straight-through.
 
-| Connection | Cable | Why |
-|------------|-------|-----|
-| R1-R2 (50 m) | copper crossover | same type of device, under 100 m |
-| R1-R3 (3 km) | single-mode fiber | too far for copper and multimode |
-| R3-R4 (250 m) | multimode fiber | too far for copper, multimode is enough |
-| Router - switch | copper straight-through | different types of devices |
-| Switch - switch | copper crossover | same type of device |
-| Switch - PC / server | copper straight-through | different types of devices |
+R1 and R3 are 3 km apart, so that link should be single-mode fiber. R3 and R4 are only 250 m apart and multimode is enough. Packet Tracer 9 accepted only the multimode cable on these ports, so both links are drawn with multimode.
 
-The fiber ports on these routers accept only the multimode cable in Packet Tracer 9, so R1-R3 is drawn with multimode there. In a real network it would be single-mode.
-
-## Test
-
-All switch, PC and server links come up (green).
-The router links stay red, because router interfaces are shut down by default and this lab is only about cabling.
-
-## Topology
+The links between switches, PCs and the server are green. The router links stay red because the router interfaces are shut down.
 
 ![Topology](LAB3.png)
 
